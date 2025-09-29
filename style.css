@@ -1,0 +1,93 @@
+:root {
+  --bg-body: #333;
+  --color-body: #696;
+  --bg-content: #555;
+  --color-content: white;
+  --bg-bar: #000;
+  --color-bar: white;
+  --bg-button: #000;
+  --color-button: #FFF;
+  --bg-footer: transparent;
+  --color-footer: white;
+}
+
+/* Light mode overrides */
+body.light-mode {
+  --bg-body: #fff;
+  --color-body: #111;
+  --bg-content: #eee;
+  --color-content: #111;
+  --bg-bar: #ddd;
+  --color-bar: #111;
+  --bg-button: #fff;
+  --color-button: #111;
+  --bg-footer: transparent;
+  --color-footer: #111;
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-body);
+  color: var(--color-body);
+}
+
+button {
+  background-color: var(--bg-button);
+  color: var(--color-button);
+}
+a {
+    color: darkred;
+}
+body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* layout area for bar + content */
+body > bar,
+body > content {
+  display: block;
+}
+body li{
+    cursor: pointer;
+}
+body > bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 200px;
+  background: var(--bg-bar);
+  color: var(--color-bar);
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+body > content {
+  background: var(--bg-content);
+  color: var(--color-content);
+  margin-left: 250px;
+  flex: 1;
+  padding: 1rem;
+}
+
+/* footer */
+credits {
+  display: block;
+  padding: 0.5rem;
+  text-align: center;
+  margin-left: 200px;
+  background: var(--bg-footer);
+  color: var(--color-footer);
+}
+
+credits a {
+  color: var(--color-footer);
+  text-decoration: none;
+  font-weight: bold;
+  margin: 0 0.5rem;
+}

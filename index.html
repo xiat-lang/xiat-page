@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xiat programming language</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <bar>
+        <ul>
+            <li>Welcome      </li>
+            <li>Install      </li>
+            <li>Hello World  </li>
+            <li>Varibles     </li>
+            <li>Arrays       </li>
+            <li>Statment     </li>
+            <li>Functions    </li>
+        </ul>
+    </bar>
+    <content>
+    </content>
+    <credits>
+        <a href="https://www.github.com/xiat-lang">xiat organization</a>
+        <a href="https://www.github.com/firelabs-io">firelabs-io</a>
+        <!--<a href="YOURGITHUBPAGE">YOURGITHUBNAME</a>-->
+        <extra>
+            <button type="button" id="sun">☀︎</button>
+            <button type="button" id="mon">☾</button>
+        </extra>
+    </credits> 
+    <script> 
+        function Functions(){
+            document.querySelector("content").innerHTML = `
+            <h3>Functions</h3> <br>
+            <p>To Declare a function you use: <code> <br><br>
+                Fc Name(arg){body}    <br><br>
+            </code> Where Name is your function name, arg is any argument (can be empty) (no need for =) and Body is your code<br>
+            <code> Later You Can call it using: <br>
+                func(arg);
+            </code> <br> where arg is your argument (empty if none) and func is your function name
+            </p> <br>
+            `;
+        }
+        function Statment(){
+            document.querySelector("content").innerHTML = `
+            <h3>Comparasions & if else</h3> <br>
+            <p>To Compare in ifstatements you use <br><br>
+                (A op B op C....)    @ for varibles, you use $var. for arrays, you use arr#ind,<br><br>
+            </code> All operators supported are:<br>
+            <code> <br>
+                > < =- ==
+            </code> <br> Some Stament examples are:
+            <code><br>
+                if (10 == 9) {body} <br>
+                else {body}
+            </code> <br>
+            </p> <br>
+            `;
+        }
+        function Arrays(){
+            document.querySelector("content").innerHTML = `
+            <h3>Varibles read & wright -- Arrays</h3> <br>
+            <p>Arrays are special, you use: <code> <br><br>
+                =name [1;2;3;];    <br><br>
+            </code> where name is your varible name and [] is any list, uses separtor ';' <br>
+            To Get index of the array you use
+            <code> <br>
+                Var#Ind @ 0 indexed!
+            </code> Where Var is your varible nameandInd is any integer <br>
+            </p> <br>
+            `;
+        }
+        function Varibles(){
+            document.querySelector("content").innerHTML = `
+            <h3>Varibles read & wright</h3> <br>
+            <p>You can declare a varible with following code: <code> <br><br>
+                =Name value;    <br><br>
+            </code> Where Name is your varible name and value is any value.
+            To read the varible you use<br>
+            <code> <br>
+                print($Name);
+            </code>Where Name is your varible name, this returns the varible value<br>
+            </p> <br>
+            `;
+        }
+        function HelloWorld(){
+            document.querySelector("content").innerHTML = `
+            <h3>The Hello World & printing code</h3> <br>
+            <p>To Print string "hello world" you use: <code> <br><br>
+                print("Hello, World!");    <br><br>
+            </code> To print Multiple items you use <br>
+            <code> <br>
+                print("Hello," "Mom!"); @ yes you use @ for comments and yes you dont include ''','''
+            </code> <br>
+            </p> <br>
+            `;
+        }
+        function Installation(){
+            document.querySelector("content").innerHTML = ` 
+            <h3>Installing The Xiat Programming Language Interpreter</h3>
+            <p>To install Xiat programming language interpreter, go to https://github.com/xiat-lang/xiat-IT2 to download or use commands (idk)</p>
+            <p>To run the Xiat Interpreter run '''python3 main.py file.xiat'''</p>
+            <p>To test run the Xiat Interpreter use '''python3 check.py''' DO NOT MOVE ANY FOLDER OR IT BREAKS</p>
+            `;
+        }
+        function Welcome(){
+            document.querySelector("content").innerHTML = `
+                <h3>Welcome to Xiat Programming language!</h3>
+                <p><a href="https://www.google.com/search?q=what+it+means+for+programming+language+be+under+construction&sxsrf=AE3TifN0uyltWzKQwwFCV1bZu1ZJxZinig%3A1759032271573">
+                The xiat programming language is under construction!</a>
+                The xiat programmig language was created by firelabs-io, bening programming language to be different and remarkable.</p>
+                <p> "embracing simple complexity is better then complex numbers" -firelabs </p>
+            `;
+        }
+        Welcome();
+        const items = document.querySelectorAll("bar ul li");
+        const functionlist = [Welcome, Installation, HelloWorld, Varibles, Arrays, Statment, Functions];
+        document.getElementById('sun').addEventListener('click', () => {
+            document.body.classList.add('light-mode');   // always switch to light
+        });
+
+        document.getElementById('mon').addEventListener('click', () => {
+            document.body.classList.remove('light-mode'); // always switch to dark
+        });
+        for (let i = 0; i < items.length; i++){
+            items[i].addEventListener('click', functionlist[i]);
+        }
+    </script>
+</body>
+</html>
